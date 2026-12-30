@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092b20">
+<title>Bolão da Sorte | Mega-Sena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#0b3024;--green2:#124632;--gold:#e9bd58;--cream:#f7f5ed;--ink:#18271f;--muted:#78847b;--line:#e5e7dd;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}.hero{background:radial-gradient(ellipse at 80% 0%,#1c6246 0,transparent 45%),var(--green);color:white;padding:34px 18px 68px}.wrap{max-width:980px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:15px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-size:25px;font-weight:800}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.brand h1{font:800 25px 'Playfair Display',serif;margin:2px 0}.hero p{max-width:560px;color:#d5e2d9;line-height:1.6;margin:20px 0 0}.content{max-width:980px;margin:-38px auto 60px;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 12px 35px #163c2410}.wide{grid-column:1/-1}.card h2{font:700 21px 'Playfair Display',serif;margin:0 0 6px}.sub{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}label{display:block;font-size:12px;font-weight:800;margin:14px 0 7px}input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:11px;font:inherit;outline:none}input:focus{border-color:#28764f;box-shadow:0 0 0 3px #28764f18}.balls{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.ball{aspect-ratio:1;border:1px solid #dfe6dc;border-radius:50%;background:#fafbf8;color:#425247;font-weight:700;font-size:12px;cursor:pointer}.ball.selected{background:var(--green2);border-color:var(--green2);color:var(--gold);box-shadow:0 3px 8px #0b302433}.count{font-size:12px;color:var(--muted);margin:12px 0}.count strong{color:var(--green)}button{border:0;border-radius:12px;padding:13px 17px;background:var(--green);color:white;font:700 14px 'DM Sans';cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.primary{width:100%;margin-top:13px}.ghost{background:#edf3ee;color:var(--green)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}.stat{background:#f5f7f2;border-radius:13px;padding:14px}.stat strong{font-size:25px;color:var(--green);display:block}.stat span{font-size:11px;color:var(--muted)}.rank{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}.rank-item{background:#f6f7f2;border-radius:12px;text-align:center;padding:10px 2px}.rank-item b{display:block;color:var(--green);font-size:14px}.rank-item small{font-size:10px;color:var(--muted)}.rank-item.hot{background:#fff3d5;border:1px solid #f1d58c}.notice{padding:12px 14px;border-radius:12px;background:#fff8e7;color:#72551b;font-size:12px;line-height:1.5;margin-top:14px}.status{font-size:13px;margin-top:12px;min-height:18px}.ok{color:#247345}.err{color:#b33b31}.empty{color:var(--muted);font-size:13px;padding:18px;background:#f7f8f4;border-radius:12px}.admin{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}.admin summary{font-weight:700;font-size:13px;cursor:pointer}.hidden{display:none!important}.tie{background:#fff2d8;padding:14px;border-radius:12px;margin-top:12px;font-size:13px}.tie label{display:inline-flex;align-items:center;gap:6px;margin:8px 12px 0 0;font-weight:600}.tie input{width:auto}.footer{text-align:center;color:var(--muted);font-size:11px;padding:0 20px 30px}
+@media(max-width:700px){.content{grid-template-columns:1fr}.wide{grid-column:auto}.hero{padding-bottom:60px}.balls{gap:6px}.ball{font-size:11px}.rank{grid-template-columns:repeat(5,1fr)}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="brand"><div class="mark">✦</div><div><div class="eyebrow">Nosso bolão</div><h1>Bolão da Sorte</h1></div></div><p>Escolha suas 9 dezenas favoritas e acompanhe a votação do grupo em tempo real. São 15 participantes, uma escolha por pessoa.</p></div></header>
+<main class="content">
+<section class="card">
+<h2>Faça sua escolha</h2><p class="sub">Informe seu nome e marque exatamente 9 dezenas de 01 a 60.</p>
+<label for="participant">Seu nome</label><input id="participant" maxlength="60" autocomplete="name" placeholder="Como você quer ser identificado?">
+<label>Suas 9 dezenas</label><div id="balls" class="balls" aria-label="Escolha nove dezenas"></div>
+<div class="count"><strong id="picked">0</strong> de 9 dezenas selecionadas</div>
+<button id="submit" class="primary" disabled>Registrar meu voto</button><div id="voteStatus" class="status" role="status"></div>
+</section>
+<section class="card">
+<h2>Apuração ao vivo</h2><p class="sub">A votação é compartilhada. Atualize para conferir os dados mais recentes.</p>
+<div class="stats"><div class="stat"><strong id="votes">—/15</strong><span>participantes</span></div><div class="stat"><strong id="remaining">—</strong><span>vagas restantes</span></div><div class="stat"><strong id="leaders">—</strong><span>dezenas empatadas na liderança</span></div></div>
+<h2 style="font-size:17px;margin-top:20px">Frequência das dezenas</h2><p class="sub">Quantidade de votos recebidos por cada número.</p><div id="ranking" class="rank"><div class="empty">Carregando apuração…</div></div>
+<div id="resultBox"></div>
+<button id="share" class="ghost" style="margin-top:16px;width:100%">Compartilhar apuração no WhatsApp</button>
+<div id="loadStatus" class="status"></div>
+<div class="notice">A votação apenas reúne as preferências do grupo. Não prevê resultados, não aumenta as chances e não garante prêmio na Mega-Sena.</div>
+</section>
+<section class="card wide">
+<h2>Administração de empate</h2><p class="sub">Se houver empate na nona posição ao final dos 15 votos, a escolha das dezenas finais precisa ser registrada por um administrador autorizado.</p>
+<details class="admin"><summary>Acesso do administrador</summary>
+<div id="adminLogin"><label for="adminEmail">E-mail do administrador</label><input id="adminEmail" type="email" autocomplete="username" placeholder="E-mail cadastrado no Supabase Auth"><label for="adminPassword">Senha</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Senha"><button id="login" style="margin-top:12px">Entrar</button></div>
+<div id="adminPanel" class="hidden"><p id="adminInfo" class="sub"></p><div id="tieChoices"></div><button id="resolve" class="primary hidden">Registrar desempate</button><button id="logout" class="ghost" style="margin-top:10px">Sair</button></div>
+<div id="adminStatus" class="status"></div>
+</details>
+</section>
+</main>
+<footer class="footer">Bolão da Sorte • Feito para organizar as escolhas do grupo</footer>
+<script>
+const SUPABASE_URL='https://rtldusrkpkeypnaqdlsq.supabase.co';
+const SUPABASE_KEY='sb_publishable_FgXRyxduF1fSLMSNvuaMIg_F-tY3F-M';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let selected=new Set(), latest=null;
+const pad=n=>String(n).padStart(2,'0');
+for(let n=1;n<=60;n++){const b=document.createElement('button');b.type='button';b.className='ball';b.textContent=pad(n);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(selected.has(n)){selected.delete(n);b.classList.remove('selected');b.setAttribute('aria-pressed','false')}else if(selected.size<9){selected.add(n);b.classList.add('selected');b.setAttribute('aria-pressed','true')}updatePick()});$('balls').appendChild(b)}
+function updatePick(){$('picked').textContent=selected.size;$('submit').disabled=selected.size!==9||!$('participant').value.trim()}
+$('participant').addEventListener('input',updatePick);
+function status(id,msg,kind=''){ $(id).textContent=msg;$(id).className='status '+kind}
+$('submit').addEventListener('click',async()=>{const name=$('participant').value.trim();if(!name||selected.size!==9)return;const btn=$('submit');btn.disabled=true;status('voteStatus','Registrando seu voto…');const {data,error}=await db.rpc('submit_vote',{p_name:name,p_numbers:[...selected].sort((a,b)=>a-b)});if(error){status('voteStatus',error.message.includes('duplicate')?'Este nome já participou da votação.':error.message,'err');btn.disabled=false;return}status('voteStatus','Voto registrado com sucesso! Obrigado por participar.','ok');$('participant').value='';selected.clear();document.querySelectorAll('.ball.selected').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')});updatePick();await refresh()});
+function renderResult(d){const box=$('resultBox');if(d.vote_count<15){box.innerHTML='<div class="empty">O resultado é provisório. As 9 dezenas finais serão definidas quando os 15 participantes votarem.</div>';return}if(d.tie_pending){box.innerHTML='<div class="tie"><strong>Empate na linha de corte.</strong><br>Não existe desempate automático. Aguarde a decisão registrada pelo administrador.</div>';return}const nums=d.final_numbers||[];box.innerHTML='<h2 style="font-size:17px;margin-top:22px">As 9 dezenas escolhidas</h2><div class="rank">'+nums.map(n=>'<div class="rank-item hot"><b>'+pad(n)+'</b><small>selecionada</small></div>').join('')+'</div>'}
+async function refresh(){const {data,error}=await db.rpc('public_results');if(error){status('loadStatus','Não foi possível carregar a apuração: '+error.message,'err');return}latest=data;$('votes').textContent=data.vote_count+'/15';$('remaining').textContent=Math.max(0,15-data.vote_count);$('leaders').textContent=data.leader_count??'—';$('ranking').innerHTML=(data.frequencies||[]).map(x=>'<div class="rank-item '+(x.votes>0?'':'')+'"><b>'+pad(x.number)+'</b><small>'+x.votes+' voto(s)</small></div>').join('');renderResult(data);status('loadStatus','Apuração atualizada.','ok');renderAdminTie()}
+$('share').addEventListener('click',()=>{if(!latest)return;const lines=['🍀 Bolão da Sorte — Mega-Sena', 'Participantes: '+latest.vote_count+'/15','',...(latest.final_numbers?['Dezenas finais: '+latest.final_numbers.map(pad).join(' - ')]:latest.tie_pending?['Empate na nona posição: aguardando decisão do administrador.']:['Resultado provisório — ainda faltam votos.']),'','A votação não garante prêmio.'];window.open('https://wa.me/?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener')});
+$('login').addEventListener('click',async()=>{status('adminStatus','Validando acesso…');const {error}=await db.auth.signInWithPassword({email:$('adminEmail').value,password:$('adminPassword').value});if(error){status('adminStatus',error.message,'err');return}status('adminStatus','Acesso autorizado.','ok');$('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');await renderAdminTie()});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();$('adminLogin').classList.remove('hidden');$('adminPanel').classList.add('hidden');$('resolve').classList.add('hidden');$('tieChoices').innerHTML='';status('adminStatus','Sessão encerrada.')});
+async function renderAdminTie(){const {data:{session}}=await db.auth.getSession();if(!session)return;$('adminLogin').classList.add('hidden');$('adminPanel').classList.remove('hidden');if(!latest||!latest.tie_pending){$('adminInfo').textContent='Não há empate pendente para resolver.';$('tieChoices').innerHTML='';$('resolve').classList.add('hidden');return}const candidates=latest.tie_candidates||[];const required=latest.above_cutoff||[];$('adminInfo').textContent='Selecione as dezenas finais. As dezenas '+required.map(pad).join(', ')+' já estão acima da linha de corte e precisam permanecer.';$('tieChoices').innerHTML='<div class="tie"><strong>Dezenas empatadas:</strong><div>'+candidates.map(n=>'<label><input type="checkbox" value="'+n+'" '+(required.includes(n)?'checked disabled':'')+'> '+pad(n)+'</label>').join('')+'</div></div>';$('resolve').classList.remove('hidden')}
+$('resolve').addEventListener('click',async()=>{const {data:{session}}=await db.auth.getSession();if(!session){status('adminStatus','Entre como administrador.','err');return}const chosen=[...$('tieChoices').querySelectorAll('input:checked')].map(x=>Number(x.value));if(chosen.length!==9){status('adminStatus','Selecione exatamente 9 dezenas.','err');return}const {error}=await db.rpc('resolve_cutoff_tie',{p_selected_numbers:chosen});if(error){status('adminStatus',error.message,'err');return}status('adminStatus','Desempate registrado com auditoria.','ok');await refresh()});
+db.auth.onAuthStateChange(()=>{renderAdminTie()});
+refresh();setInterval(refresh,20000);
+</script>
+</body></html>
