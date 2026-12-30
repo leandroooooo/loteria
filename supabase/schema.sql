@@ -2,7 +2,6 @@
 -- Execute este arquivo no SQL Editor do projeto Supabase.
 
 create extension if not exists pgcrypto;
-create extension if not exists unaccent;
 
 create table if not exists public.votes (
   id uuid primary key default gen_random_uuid(),
@@ -61,7 +60,7 @@ begin
     raise exception 'As 9 dezenas devem ser distintas e estar entre 01 e 60.';
   end if;
 
-  v_normalized := lower(regexp_replace(unaccent(v_name), '[[:space:]]+', ' ', 'g'));
+  v_normalized := lower(regexp_replace(v_name, '[[:space:]]+', ' ', 'g'));
   perform pg_advisory_xact_lock(hashtext('bolao_sorte_votes'));
   if (select count(*) from public.votes) >= 15 then
     raise exception 'A votação já atingiu o limite de 15 participantes.';
@@ -79,7 +78,7 @@ exception when unique_violation then
 end;
 $$;
 
--- Normalização sem acentos (ex.: João e Joao são tratados como o mesmo nome).
+-- Normalização por maiúsculas/minúsculas e espaços; acentos permanecem distintos.
 
 create or replace function public.public_results()
 returns jsonb
