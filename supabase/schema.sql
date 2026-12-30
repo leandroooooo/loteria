@@ -2,6 +2,7 @@
 -- Execute este arquivo no SQL Editor do projeto Supabase.
 
 create extension if not exists pgcrypto;
+create extension if not exists unaccent;
 
 create table if not exists public.votes (
   id uuid primary key default gen_random_uuid(),
@@ -79,7 +80,6 @@ end;
 $$;
 
 -- Normalização sem acentos (ex.: João e Joao são tratados como o mesmo nome).
-create extension if not exists unaccent;
 
 create or replace function public.public_results()
 returns jsonb
